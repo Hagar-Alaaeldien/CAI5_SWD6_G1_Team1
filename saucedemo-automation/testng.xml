@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SauceDemo">
+  <test name="Cucumber">
+    <classes>
+      <class name="com.saucedemo.runners.TestRunner"/>
+    </classes>
+  </test>
+</suite>
