@@ -2,92 +2,142 @@ package com.saucedemo.pages;
 
 import com.saucedemo.core.BasePage;
 import com.saucedemo.core.SortOption;
-import java.util.List;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
-/**
- * The Products page. Owner: Alaa.
- * Every method below is part of the shared contract (guide, section 5.2): keep the names and
- * signatures exactly as they are, replace the TODO bodies, and ADD methods freely.
- * Remember: locators live here, assertions do not.
- */
+import java.util.List;
+
 public class InventoryPage extends BasePage {
 
-    private final By sortDropdown = By.cssSelector("[data-test='product-sort-container']");
-    private final By productNames = By.className("inventory_item_name");
-    private final By productPrices = By.className("inventory_item_price");
-    private final By productDescriptions = By.className("inventory_item_desc");
-    private final By productImages = By.cssSelector(".inventory_item_img img");
+    private final By inventoryList = By.cssSelector("[data-test='inventory-list']"); // VERIFY in DevTools
+    private final By sortDropdown = By.cssSelector("[data-test='product-sort-container']"); // VERIFY in DevTools
+    private final By itemNames = By.cssSelector("[data-test='inventory-item-name']"); // VERIFY in DevTools
+    private final By itemPrices = By.cssSelector("[data-test='inventory-item-price']"); // VERIFY in DevTools
+    private final By itemDescriptions = By.cssSelector("[data-test='inventory-item-desc']"); // VERIFY in DevTools
+    private final By itemImages = By.cssSelector(".inventory_item_img img"); // VERIFY in DevTools
 
     public InventoryPage(WebDriver driver) {
         super(driver);
     }
 
-    public boolean isLoaded() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement InventoryPage.isLoaded");
+    // ---- locator builders for ONE product (the product name is the key) ----
+
+    private String itemXpath(String productName) {
+        // VERIFY in DevTools
+        return "//div[@data-test='inventory-item-name' and text()='" + productName
+                + "']/ancestor::div[@class='inventory_item']";
     }
 
+    private By addButtonOf(String productName) {
+        return By.xpath(itemXpath(productName) + "//button[starts-with(@data-test,'add-to-cart')]"); // VERIFY
+    }
+
+    private By removeButtonOf(String productName) {
+        return By.xpath(itemXpath(productName) + "//button[starts-with(@data-test,'remove')]"); // VERIFY
+    }
+
+    private By cartButtonOf(String productName) {
+        return By.xpath(itemXpath(productName) + "//button"); // VERIFY
+    }
+
+    private By nameLinkOf(String productName) {
+        return By.xpath("//div[@data-test='inventory-item-name' and text()='" + productName + "']"); // VERIFY
+    }
+
+    private By imageLinkOf(String productName) {
+        return By.xpath(itemXpath(productName) + "//img"); // VERIFY
+    }
+
+    // ---- state ----
+
+    public boolean isLoaded() {
+        return isDisplayed(inventoryList);
+    }
+
+    public boolean isSortControlDisplayed() {
+        return isDisplayed(sortDropdown);
+    }
+
+    public boolean isRemoveButtonDisplayed(String productName) {
+        return isDisplayed(removeButtonOf(productName));
+    }
+
+    // ---- cart actions ----
+
+    public void addToCart(String productName) {
+        click(addButtonOf(productName));
+    }
+
+    public void removeFromCart(String productName) {
+        click(removeButtonOf(productName));
+    }
+
+    // ---- reading products (screen order) ----
+
     public List<String> getProductNames() {
-        return getTexts(productNames);
+        return getTexts(itemNames);
     }
 
     public List<Double> getProductPrices() {
-        return getTexts(productPrices).stream()
-                .map(text -> Double.parseDouble(text.replace("$", "")))
+        return getTexts(itemPrices).stream()
+                .map(text -> Double.parseDouble(text.replace("$", "").trim()))
                 .toList();
     }
 
+    /** Prices exactly as shown on screen, for example "$29.99". */
+    public List<String> getProductPriceTexts() {
+        return getTexts(itemPrices);
+    }
+
     public List<String> getProductDescriptions() {
-        return getTexts(productDescriptions);
+        return getTexts(itemDescriptions);
     }
 
     public List<String> getProductImageSources() {
-        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(productImages));
-        return driver.findElements(productImages).stream()
-                .map(image -> image.getAttribute("src"))
+        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(itemImages));
+        return driver.findElements(itemImages).stream()
+                .map(image -> image.getAttribute("src").trim())
                 .toList();
     }
 
     public int getProductCount() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement InventoryPage.getProductCount");
+        return getProductNames().size();
     }
 
     public double getPriceOf(String productName) {
-        throw new UnsupportedOperationException("TODO (Alaa): implement InventoryPage.getPriceOf");
+        int index = getProductNames().indexOf(productName);
+        if (index < 0) {
+            throw new IllegalArgumentException("Product not found on the products page: " + productName);
+        }
+        return getProductPrices().get(index);
     }
 
-    public void addToCart(String productName) {
-        throw new UnsupportedOperationException("TODO (Alaa): implement InventoryPage.addToCart");
+    /** Text on the product's button: "Add to cart" or "Remove". */
+    public String getButtonLabelOf(String productName) {
+        return getText(cartButtonOf(productName));
     }
 
-    public void removeFromCart(String productName) {
-        throw new UnsupportedOperationException("TODO (Alaa): implement InventoryPage.removeFromCart");
-    }
-
-    public boolean isRemoveButtonDisplayed(String productName) {
-        throw new UnsupportedOperationException("TODO (Alaa): implement InventoryPage.isRemoveButtonDisplayed");
-    }
+    // ---- sorting ----
 
     public void selectSortOption(SortOption option) {
-        WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(sortDropdown));
-        new Select(dropdown).selectByVisibleText(option.getLabel());
+        new Select(wait.until(ExpectedConditions.elementToBeClickable(sortDropdown)))
+                .selectByVisibleText(option.getLabel());
     }
 
     public String getSelectedSortOption() {
-        WebElement dropdown = wait.until(ExpectedConditions.visibilityOfElementLocated(sortDropdown));
-        return new Select(dropdown).getFirstSelectedOption().getText().trim();
+        return new Select(wait.until(ExpectedConditions.visibilityOfElementLocated(sortDropdown)))
+                .getFirstSelectedOption().getText().trim();
     }
 
+    // ---- navigation ----
+
     public void openProductDetails(String productName) {
-        throw new UnsupportedOperationException("TODO (Alaa): implement InventoryPage.openProductDetails");
+        click(nameLinkOf(productName));
     }
 
     public void openProductDetailsByImage(String productName) {
-        throw new UnsupportedOperationException("TODO (Alaa): implement InventoryPage.openProductDetailsByImage");
+        click(imageLinkOf(productName));
     }
-
 }

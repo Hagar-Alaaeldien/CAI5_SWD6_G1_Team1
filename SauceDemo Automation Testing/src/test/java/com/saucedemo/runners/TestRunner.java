@@ -11,6 +11,6 @@ import io.cucumber.testng.CucumberOptions;
         features = "src/test/resources/features",
         glue = {"com.saucedemo.steps", "com.saucedemo.hooks"},
         plugin = {"pretty", "html:target/cucumber-reports/report.html"},
-        tags = "@LOGIN-INJECTION-INPUT")
+        tags = "@regression and not @known-bug")
 public class TestRunner extends AbstractTestNGCucumberTests {
 }

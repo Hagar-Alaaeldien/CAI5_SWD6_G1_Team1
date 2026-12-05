@@ -1,6 +1,5 @@
 package com.saucedemo.core;
 
-/** The four choices in the Products sort dropdown. Owner: Alaa. */
 public enum SortOption {
     NAME_AZ("Name (A to Z)"),
     NAME_ZA("Name (Z to A)"),
@@ -17,6 +16,7 @@ public enum SortOption {
         return label;
     }
 
+    /** Finds the option whose dropdown text equals the label, for example "Name (A to Z)". */
     public static SortOption fromLabel(String label) {
         for (SortOption option : values()) {
             if (option.label.equals(label)) {

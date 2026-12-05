@@ -1,54 +1,79 @@
 package com.saucedemo.pages;
 
 import com.saucedemo.core.BasePage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
-/**
- * The single product page. Owner: Alaa.
- * Every method below is part of the shared contract (guide, section 5.2): keep the names and
- * signatures exactly as they are, replace the TODO bodies, and ADD methods freely.
- * Remember: locators live here, assertions do not.
- */
 public class ProductDetailsPage extends BasePage {
+
+    private final By nameLabel = By.cssSelector("[data-test='inventory-item-name']"); // VERIFY in DevTools
+    private final By descriptionLabel = By.cssSelector("[data-test='inventory-item-desc']"); // VERIFY in DevTools
+    private final By priceLabel = By.cssSelector("[data-test='inventory-item-price']"); // VERIFY in DevTools
+    private final By productImage = By.className("inventory_details_img"); // VERIFY in DevTools
+    private final By addToCartButton = By.id("add-to-cart"); // VERIFY in DevTools
+    private final By removeButton = By.id("remove"); // VERIFY in DevTools
+    private final By backToProductsButton = By.id("back-to-products"); // VERIFY in DevTools
 
     public ProductDetailsPage(WebDriver driver) {
         super(driver);
     }
 
     public boolean isLoaded() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement ProductDetailsPage.isLoaded");
+        return isDisplayed(nameLabel);
     }
 
     public String getName() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement ProductDetailsPage.getName");
+        return getText(nameLabel);
     }
 
     public String getDescription() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement ProductDetailsPage.getDescription");
+        return getText(descriptionLabel);
     }
 
     public String getImageSource() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement ProductDetailsPage.getImageSource");
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(productImage))
+                .getAttribute("src").trim();
     }
 
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement ProductDetailsPage.getPrice");
+        return Double.parseDouble(getText(priceLabel).replace("$", "").trim());
+    }
+
+    /** True when the browser has really decoded the image (not just an img tag with a src). */
+    public boolean isImageLoaded() {
+        try {
+            return wait.until(webDriver -> {
+                Object loaded = ((JavascriptExecutor) webDriver).executeScript(
+                        "var img = arguments[0]; return img.complete && img.naturalWidth > 0;",
+                        webDriver.findElement(productImage));
+                return Boolean.TRUE.equals(loaded) ? Boolean.TRUE : null;
+            });
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
     public void addToCart() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement ProductDetailsPage.addToCart");
+        click(addToCartButton);
     }
 
     public void removeFromCart() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement ProductDetailsPage.removeFromCart");
+        click(removeButton);
     }
 
     public boolean isRemoveButtonDisplayed() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement ProductDetailsPage.isRemoveButtonDisplayed");
+        return isDisplayed(removeButton);
+    }
+
+    /** Text on the product button: "Add to cart" or "Remove". */
+    public String getCartButtonText() {
+        return isDisplayed(removeButton) ? getText(removeButton) : getText(addToCartButton);
     }
 
     public void clickBackToProducts() {
-        throw new UnsupportedOperationException("TODO (Alaa): implement ProductDetailsPage.clickBackToProducts");
+        click(backToProductsButton);
     }
-
 }
