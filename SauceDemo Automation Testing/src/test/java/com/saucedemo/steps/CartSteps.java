@@ -1,5 +1,11 @@
 package com.saucedemo.steps;
 
+import com.saucedemo.core.DriverFactory;
+import com.saucedemo.pages.CartPage;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.testng.Assert;
+
 /**
  * Owner: Esraa.
  * Sentences this class must define (each sentence exists in ONE place only, see guide section 5.4):
@@ -8,4 +14,26 @@ package com.saucedemo.steps;
  * Rules: no locators and no driver calls here. Call page objects, and assert here.
  */
 public class CartSteps {
+    private CartPage cartPage(){
+        return new CartPage(DriverFactory.getDriver());
+    }
+    @When("I remove {string} from the cart page")
+    public void iRemoveFromTheCartPage(String productName){
+        cartPage().removeItem(productName);
+    }
+    @Then("the cart should contain {string}")
+    public void theCartShouldContain(String productName){
+        Assert.assertTrue(cartPage().isItemInCart(productName), "Expected the cart to contain "+productName);
+    }
+
+    @Then("the cart should not contain {string}")
+    public void theCartShouldNotContain(String productName){
+        Assert.assertFalse(cartPage().isItemInCart(productName), "Expected the cart NOT contain "+productName);
+    }
+
+    @Then("the cart should be empty")
+    public void theCartShouldBeEmpty(){
+        CartPage cart = cartPage();
+        Assert.assertTrue(cart.isEmpty(), "Expected an empty cart but found "+cart.getItemNames());
+    }
 }
