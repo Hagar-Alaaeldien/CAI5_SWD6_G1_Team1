@@ -20,5 +20,22 @@ Feature: Shopping cart
     And I remove "Sauce Labs Bolt T-Shirt" from the cart page
     Then the cart should be empty
     And the cart badge should not be displayed
+    
+  @regression @CART-REMOVE-FROM-CART-PAGE
+  Scenario Outline: Removing one item from a cart with three items
+    Given I am logged in as "<user>"
+    And I have added the products "Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Onesie" to the cart
+    And I open the cart
+    When I remove "Sauce Labs Backpack" from the cart page
+    Then the cart should contain "Sauce Labs Bike Light"
+    And the cart should contain "Sauce Labs Onesie"
+    And the cart should not contain "Sauce Labs Backpack"
+    And the cart badge should show 2
+
+    Examples:
+        | tcId            | user          |
+        | TC-CART-006-STD | standard_user |
+        | TC-CART-013-ERR | error_user    |
+        | TC-CART-019-PRB | problem_user  |
 
      
