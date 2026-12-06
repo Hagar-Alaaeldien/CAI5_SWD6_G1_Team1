@@ -8,6 +8,7 @@ import com.saucedemo.pages.CheckoutInformationPage;
 import com.saucedemo.pages.CheckoutOverviewPage;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
@@ -46,5 +47,13 @@ public class CheckoutOverviewSteps {
     @Then("the order total should be {double}")
     public void theOrderTotalShouldBe(double expected){
         Assert.assertEquals(overviewPage().getTotal(), expected, 0.001, "Wrong order total");
+    }
+    @When("I cancel the order from the overview")
+    public void iCancelTheOrderFromTheOverview(){
+        overviewPage().clickCancel();
+    }
+    @Then("I should not be on the {string} page")
+    public void iShouldNotBeOnThePage(String title){
+        Assert.assertFalse(overviewPage().hasPageTitle(title), "Expected Not to be on "+title+" page");
     }
 }

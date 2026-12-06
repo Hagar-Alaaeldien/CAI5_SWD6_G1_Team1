@@ -46,3 +46,17 @@ Feature: Checkout overview
       | tcId              | user          | products                                                        | itemTotal | tax  | total |
       | TC-CHKOVW-003-STD | standard_user | Sauce Labs Backpack, Sauce Labs Bolt T-Shirt, Sauce Labs Onesie | 53.97     | 4.32 | 58.29 |
       | TC-CHKOVW-008-ERR | error_user    | Sauce Labs Onesie, Sauce Labs Backpack, Sauce Labs Bike Light   | 47.97     | 3.84 | 51.81 |
+
+  @regression @CHKOVW-G04
+  Scenario Outline: Cancel on Checkout: Overview keeps the cart items
+    Given I am logged in as "<user>"
+    And I have added the products "<products>" to the cart
+    And I am on the checkout overview page
+    When I cancel the order from the overview
+    Then I should not be on the "Checkout: Complete!" page
+    Then the cart badge should show 2
+
+    Examples:
+      | tcId              | user          | products                                     |
+      | TC-CHKOVW-004-STD | standard_user | Sauce Labs Backpack, Sauce Labs Bolt T-Shirt |
+      | TC-CHKOVW-010-ERR | error_user    | Sauce Labs Backpack, Sauce Labs Bike Light   |
