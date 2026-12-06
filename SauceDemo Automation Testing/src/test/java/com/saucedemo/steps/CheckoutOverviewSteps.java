@@ -11,9 +11,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
-
-import java.lang.reflect.Array;
-import java.util.Arrays;
 import java.util.List;
 
 /**
