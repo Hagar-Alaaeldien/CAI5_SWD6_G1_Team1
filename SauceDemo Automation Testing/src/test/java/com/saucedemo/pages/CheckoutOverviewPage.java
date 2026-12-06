@@ -2,7 +2,10 @@ package com.saucedemo.pages;
 
 import com.saucedemo.core.BasePage;
 import java.util.List;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
  * Checkout step two (overview). Owner: Esraa.
@@ -11,41 +14,63 @@ import org.openqa.selenium.WebDriver;
  * Remember: locators live here, assertions do not.
  */
 public class CheckoutOverviewPage extends BasePage {
+    private final By cartList = By.className("cart_list");
+    private final By cartItems = By.className("cart_item");
+    private final By itemNames = By.className("inventory_item_name");
+    private final By itemPrices = By.className("inventory_item_price");
+    private final By subtotalLabel = By.className("summary_subtotal_label");
+    private final By taxLabel = By.className("summary_tax_label");
+    private final By finishButton = By.id("finish");
+    private final By cancelButton = By.id("cancel");
+    private final By totalLabel = By.className("summary_total_label");
 
     public CheckoutOverviewPage(WebDriver driver) {
         super(driver);
     }
-
+    private void waitForCartList(){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(cartList));
+    }
+    private List<String> readTexts (By locator){
+        waitForCartList();
+        return driver.findElements(locator).stream().map(e ->e.getText().trim()).toList();
+    }
+    private static double toPrice(String text){
+        return Double.parseDouble(text.replace("$", "").trim());
+    }
+    private double readAmount(By label){
+        String text = getText(label);
+        return Double.parseDouble(text.substring(text.indexOf('$') + 1).trim());
+    }
     public boolean isLoaded() {
-        throw new UnsupportedOperationException("TODO (Esraa): implement CheckoutOverviewPage.isLoaded");
+        return hasPageTitle("Checkout: Overview");
     }
 
     public List<String> getItemNames() {
-        throw new UnsupportedOperationException("TODO (Esraa): implement CheckoutOverviewPage.getItemNames");
+        return readTexts(itemNames);
     }
 
     public List<Double> getItemPrices() {
-        throw new UnsupportedOperationException("TODO (Esraa): implement CheckoutOverviewPage.getItemPrices");
+        return readTexts(itemPrices).stream().map(CheckoutOverviewPage::toPrice).toList();
     }
 
     public double getSubtotal() {
-        throw new UnsupportedOperationException("TODO (Esraa): implement CheckoutOverviewPage.getSubtotal");
+        return readAmount(subtotalLabel);
     }
 
     public double getTax() {
-        throw new UnsupportedOperationException("TODO (Esraa): implement CheckoutOverviewPage.getTax");
+        return readAmount(taxLabel);
     }
 
     public double getTotal() {
-        throw new UnsupportedOperationException("TODO (Esraa): implement CheckoutOverviewPage.getTotal");
+        return readAmount(totalLabel);
     }
 
     public void clickFinish() {
-        throw new UnsupportedOperationException("TODO (Esraa): implement CheckoutOverviewPage.clickFinish");
+        click(finishButton);
     }
 
     public void clickCancel() {
-        throw new UnsupportedOperationException("TODO (Esraa): implement CheckoutOverviewPage.clickCancel");
+        click(cancelButton);
     }
 
 }
