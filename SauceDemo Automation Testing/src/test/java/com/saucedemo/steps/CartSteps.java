@@ -28,12 +28,20 @@ public class CartSteps {
 
     @Then("the cart should not contain {string}")
     public void theCartShouldNotContain(String productName){
-        Assert.assertFalse(cartPage().isItemInCart(productName), "Expected the cart NOT contain "+productName);
+        Assert.assertFalse(cartPage().isItemInCart(productName), "Expected the cart NOT to contain "+productName);
     }
 
     @Then("the cart should be empty")
     public void theCartShouldBeEmpty(){
         CartPage cart = cartPage();
         Assert.assertTrue(cart.isEmpty(), "Expected an empty cart but found "+cart.getItemNames());
+    }
+    @When("I click Continue Shopping")
+    public void iClickContinueShopping(){
+        cartPage().clickContinueShopping();
+    }
+    @When("I proceed to checkout")
+    public void iProceedToCheckout(){
+        cartPage().clickCheckout();
     }
 }

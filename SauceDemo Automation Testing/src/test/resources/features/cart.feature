@@ -38,4 +38,20 @@ Feature: Shopping cart
         | TC-CART-013-ERR | error_user    |
         | TC-CART-019-PRB | problem_user  |
 
+  @regression @CART-CONTINUE-SHOPPING
+  Scenario: Continue Shopping returns to the products page and keeps the cart
+    Given I am logged in as "standard_user"
+    And I have added the products "Sauce Labs Backpack" to the cart
+    And I open the cart
+    When I click Continue Shopping
+    Then I should be on the "Products" page
+    And the cart badge should show 1
+
+  @regression @CART-PROCEED-TO-CHECKOUT
+   Scenario: Proceed to Checkout continue to the checkout page
+    Given I am logged in as "standard_user"
+    And I have added the products "Sauce Labs Backpack" to the cart
+    And I open the cart
+    When I proceed to checkout
+    Then I should be on the "Checkout" page
      
