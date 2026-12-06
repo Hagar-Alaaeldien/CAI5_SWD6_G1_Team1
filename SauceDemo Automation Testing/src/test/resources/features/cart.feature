@@ -107,7 +107,21 @@ Feature: Shopping cart
       | TC-CART-015-PRB | problem_user |
 
 
+  @regression @CART-ADD-ALL-SIX
+  Scenario Outline: All six products can be added to the cart
+    Given I am logged in as "<user>"
+    When I add every product to the cart one by one
+    Then the cart badge should show 6
 
+    Examples:
+      | tcId             | user                    |
+      | TC-CART-023-PERF | performance_glitch_user |
+
+    @known-bug
+    Examples:
+      | tcId            | user         |
+      | TC-CART-011-ERR | error_user   |
+      | TC-CART-014-PRB | problem_user |
 
 
 
