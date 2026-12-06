@@ -142,3 +142,12 @@ Feature: Shopping cart
       | TC-CART-016-PRB | problem_user | Sauce Labs Fleece Jacket |
       | TC-CART-017-PRB | problem_user | Sauce Labs Backpack      |
 
+
+  # TC-CART-010-STD, BUG-CART-004
+  @CART-EMPTY-CHECKOUT-BLOCKED @known-bug
+  Scenario: Checkout is blocked when the cart is empty
+    Given I am logged in as "standard_user"
+    When I open the cart
+    And I proceed to checkout
+    Then I should be on the "Your Cart" page
+
