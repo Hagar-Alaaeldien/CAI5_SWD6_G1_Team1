@@ -1,55 +1,109 @@
 package com.saucedemo.pages.components;
 
 import com.saucedemo.core.BasePage;
-import java.util.List;
+import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
-/**
- * The side menu (burger button), present on every logged-in page. Owner: Nada.
- * Every method below is part of the shared contract (guide, section 5.2): keep the names and
- * signatures exactly as they are, replace the TODO bodies, and ADD methods freely.
- * Remember: locators live here, assertions do not.
- */
+import java.util.List;
+
 public class MenuComponent extends BasePage {
+
+    private final By menuButton = By.id("react-burger-menu-btn");
+    private final By closeButton = By.id("react-burger-cross-btn");
+    private final By menuPanel = By.className("bm-menu-wrap"); // VERIFY in DevTools (aria-hidden true/false)
+    private final By allItemsLink = By.id("inventory_sidebar_link");
+    private final By aboutLink = By.id("about_sidebar_link");
+    private final By logoutLink = By.id("logout_sidebar_link");
+    private final By resetStateLink = By.id("reset_sidebar_link");
+    private final By optionLinks = By.cssSelector(".bm-item-list .menu-item"); // VERIFY in DevTools
 
     public MenuComponent(WebDriver driver) {
         super(driver);
     }
 
+    // ---- open / close ----
+
     public void open() {
-        throw new UnsupportedOperationException("TODO (Nada): implement MenuComponent.open");
+        click(menuButton);
+        wait.until(webDriver -> isOpen());
     }
 
     public void close() {
-        throw new UnsupportedOperationException("TODO (Nada): implement MenuComponent.close");
+        click(closeButton);
+        wait.until(webDriver -> !isOpen());
     }
 
+    // ---- state ----
+
     public boolean isOpen() {
-        throw new UnsupportedOperationException("TODO (Nada): implement MenuComponent.isOpen");
+        List<WebElement> found = driver.findElements(menuPanel);
+        return !found.isEmpty() && "false".equals(found.get(0).getAttribute("aria-hidden"));
     }
 
     public boolean isMenuButtonDisplayed() {
-        throw new UnsupportedOperationException("TODO (Nada): implement MenuComponent.isMenuButtonDisplayed");
+        return isDisplayed(menuButton);
     }
 
-    public List<String> getOptionNames() {
-        throw new UnsupportedOperationException("TODO (Nada): implement MenuComponent.getOptionNames");
+    public boolean isCloseButtonDisplayed() {
+        return isDisplayed(closeButton); // VERIFY in DevTools: false while the menu is closed
     }
+
+    /** Option texts in screen order. Read from textContent, so it also works while the menu is closed. */
+    public List<String> getOptionNames() {
+        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(optionLinks));
+        return driver.findElements(optionLinks).stream()
+                .map(option -> option.getAttribute("textContent").trim())
+                .toList();
+    }
+
+    /** Waits for the URL to contain the text; false if it never does. */
+    public boolean isCurrentUrlContaining(String fragment) {
+        try {
+            return wait.until(ExpectedConditions.urlContains(fragment));
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
+    // ---- options ----
 
     public void clickAllItems() {
-        throw new UnsupportedOperationException("TODO (Nada): implement MenuComponent.clickAllItems");
+        openIfNeeded();
+        click(allItemsLink);
     }
 
     public void clickAbout() {
-        throw new UnsupportedOperationException("TODO (Nada): implement MenuComponent.clickAbout");
+        openIfNeeded();
+        click(aboutLink);
     }
 
     public void logout() {
-        throw new UnsupportedOperationException("TODO (Nada): implement MenuComponent.logout");
+        openIfNeeded();
+        click(logoutLink);
     }
 
     public void resetAppState() {
-        throw new UnsupportedOperationException("TODO (Nada): implement MenuComponent.resetAppState");
+        openIfNeeded();
+        click(resetStateLink);
     }
 
+    /** Clicks the option with this exact text: All Items, About, Logout or Reset App State. */
+    public void clickOption(String optionName) {
+        switch (optionName) {
+            case "All Items" -> clickAllItems();
+            case "About" -> clickAbout();
+            case "Logout" -> logout();
+            case "Reset App State" -> resetAppState();
+            default -> throw new IllegalArgumentException("Unknown menu option: " + optionName);
+        }
+    }
+
+    private void openIfNeeded() {
+        if (!isOpen()) {
+            open();
+        }
+    }
 }
