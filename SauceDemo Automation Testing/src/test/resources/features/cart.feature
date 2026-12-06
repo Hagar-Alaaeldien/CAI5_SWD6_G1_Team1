@@ -123,6 +123,22 @@ Feature: Shopping cart
       | TC-CART-011-ERR | error_user   |
       | TC-CART-014-PRB | problem_user |
 
+  @regression @CART-DETAILS-ADD-REMOVE
+  Scenario Outline: Removing an item from the Product Details Page
+    Given I am logged in as "<user>"
+    And I have added the products "Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Bolt T-Shirt, Sauce Labs Fleece Jacket" to the cart
+    When I open the details page of "<product>"
+    And I remove the product from the cart from the details page
+    Then the details page button should show "Add to cart"
+    And the cart badge should show 3
 
+    Examples:
+      | tcId            | user         | product                  |
+      | TC-CART-021-VIS | visual_user  | Sauce Labs Fleece Jacket |
 
+    @known-bug
+    Examples:
+      | tcId            | user         | product                  |
+      | TC-CART-016-PRB | problem_user | Sauce Labs Fleece Jacket |
+      | TC-CART-017-PRB | problem_user | Sauce Labs Backpack      |
 
