@@ -62,10 +62,5 @@ public class OrderCompletionSteps {
                 "Expected the order confirmation image to be displayed");
     }
 
-    // TODO(remove): delete this step if Esraa's CartSteps already defines "the cart should be empty"
-    @Then("the cart should be empty")
-    public void theCartShouldBeEmpty() {
-        Assert.assertTrue(cartPage().isEmpty(),
-                "Expected the cart to be empty, but it contains: " + cartPage().getItemNames());
-    }
+    
 }
