@@ -60,3 +60,15 @@ Feature: Checkout overview
       | tcId              | user          | products                                     |
       | TC-CHKOVW-004-STD | standard_user | Sauce Labs Backpack, Sauce Labs Bolt T-Shirt |
       | TC-CHKOVW-010-ERR | error_user    | Sauce Labs Backpack, Sauce Labs Bike Light   |
+
+  @regression @CHKOVW-G05
+  Scenario: Overview data is kept after a page refresh
+    Given I am logged in as "standard_user"
+    And I have added the products "Sauce Labs Backpack, Sauce Labs Bolt T-Shirt" to the cart
+    And I am on the checkout overview page
+    When I refresh the page
+    Then I should be on the "Checkout: Overview" page
+    Then the overview should list the products "Sauce Labs Backpack, Sauce Labs Bolt T-Shirt"
+    Then the item total should be 45.98
+    Then the cart badge should show 2
+

@@ -24,7 +24,7 @@ public class CartSteps {
             "Sauce Labs Fleece Jacket", 49.99,
             "Sauce Labs Onesie", 7.99,
             "Test.allTheThings() T-Shirt (Red)", 15.99);
-    private static List<String> splitProducts(String products){
+    static List<String> splitProducts(String products){
         return Arrays.stream(products.split(",")).map(String::trim).toList();
     }
     private CartPage cartPage(){

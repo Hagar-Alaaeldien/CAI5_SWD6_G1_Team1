@@ -12,6 +12,10 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Owner: Esraa.
  * Sentences this class must define (each sentence exists in ONE place only, see guide section 5.4):
@@ -23,7 +27,6 @@ public class CheckoutOverviewSteps {
     private CheckoutOverviewPage overviewPage(){
         return new CheckoutOverviewPage(DriverFactory.getDriver());
     }
-
     @Given("I am on the checkout overview page")
     public void iAmOnTheCheckoutOverviewPage(){
         WebDriver driver = DriverFactory.getDriver();
@@ -56,4 +59,12 @@ public class CheckoutOverviewSteps {
     public void iShouldNotBeOnThePage(String title){
         Assert.assertFalse(overviewPage().hasPageTitle(title), "Expected Not to be on "+title+" page");
     }
+    @Then("the overview should list the products {string}")
+    public void theOverviewShouldListTheProducts(String products){
+        List<String> expected = CartSteps.splitProducts(products);
+        List<String> names = overviewPage().getItemNames();
+        Assert.assertEquals(names.size(), expected.size(),"Wrong number of items on the overview: "+names);
+        Assert.assertTrue(names.containsAll(expected), "Expected the overview to list "+expected+" but it lists "+names);
+    }
+
 }
