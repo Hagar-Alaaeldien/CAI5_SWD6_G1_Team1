@@ -10,6 +10,17 @@ Feature: Shopping cart
     Then the product button for "Sauce Labs Backpack" should show "Remove"
     And the cart badge should show 1
 
+  @regression @CART-ADD-THREE
+  Scenario: Adding three items to the cart
+    Given I am logged in as "standard_user"
+    When I add "Sauce Labs Backpack" to the cart
+    And I add "Sauce Labs Bolt T-Shirt" to the cart
+    And I add "Sauce Labs Onesie" to the cart
+    Then the product button for "Sauce Labs Backpack" should show "Remove"
+    And the product button for "Sauce Labs Bolt T-Shirt" should show "Remove"
+    And the product button for "Sauce Labs Onesie" should show "Remove"
+    And the cart badge should show 3
+
   @regression @CART-REMOVE-ALL
   Scenario: Removing all items from the cart
     Given I am logged in as "standard_user"
@@ -39,13 +50,15 @@ Feature: Shopping cart
         | TC-CART-019-PRB | problem_user  |
 
   @regression @CART-CONTINUE-SHOPPING
-  Scenario: Continue Shopping returns to the products page and keeps the cart
+  Scenario: Continue Shopping keeps the cart items
     Given I am logged in as "standard_user"
-    And I have added the products "Sauce Labs Backpack" to the cart
+    And I have added the products "Sauce Labs Backpack, Sauce Labs Bolt T-Shirt" to the cart
     And I open the cart
     When I click Continue Shopping
     Then I should be on the "Products" page
-    And the cart badge should show 1
+    And the product button for "Sauce Labs Backpack" should show "Remove"
+    And the product button for "Sauce Labs Bolt T-Shirt" should show "Remove"
+    And the cart badge should show 2
 
   @regression @CART-PRICES
   Scenario Outline: Cart shows the correct price for each item
