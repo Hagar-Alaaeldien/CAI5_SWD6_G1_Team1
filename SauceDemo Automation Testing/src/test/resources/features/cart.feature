@@ -73,6 +73,21 @@ Feature: Shopping cart
       | tcId            | user        |
       | TC-CART-020-VIS | visual_user |
 
+  @regression @CART-DISPLAY-ITEMS
+  Scenario Outline: Cart page displays the added items
+    Given I am logged in as "<user>"
+    And I have added the products "<products>" to the cart
+    When I open the cart
+    Then the cart should list the products "<products>" each with quantity 1 and the correct price
+
+    Examples:
+      | tcId             | user                    | products                                                        |
+      | TC-CART-002-STD  | standard_user           | Sauce Labs Backpack                                             |
+      | TC-CART-005-STD  | standard_user           | Sauce Labs Backpack, Sauce Labs Bolt T-Shirt, Sauce Labs Onesie |
+      | TC-CART-018-PRB  | problem_user            | Sauce Labs Backpack, Sauce Labs Bike Light                      |
+      | TC-CART-024-PERF | performance_glitch_user | Sauce Labs Bolt T-Shirt, Test.allTheThings() T-Shirt (Red)      |
+
+
 
 
 

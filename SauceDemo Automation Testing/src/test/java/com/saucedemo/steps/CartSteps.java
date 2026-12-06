@@ -6,7 +6,9 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Owner: Esraa.
@@ -16,6 +18,15 @@ import java.util.List;
  * Rules: no locators and no driver calls here. Call page objects, and assert here.
  */
 public class CartSteps {
+    private static final Map<String, Double> CATALOGUE_PRICES = Map.of("Sauce Labs Backpack", 29.99,
+            "Sauce Labs Bike Light", 9.99,
+            "Sauce Labs Bolt T-Shirt", 15.99,
+            "Sauce Labs Fleece Jacket", 49.99,
+            "Sauce Labs Onesie", 7.99,
+            "Test.allTheThings() T-Shirt (Red)", 15.99);
+    private static List<String> splitProducts(String products){
+        return Arrays.stream(products.split(",")).map(String::trim).toList();
+    }
     private CartPage cartPage(){
         return new CartPage(DriverFactory.getDriver());
     }
@@ -56,6 +67,24 @@ public class CartSteps {
         }
         double actualPrice = cart.getItemPrices().get(index);
         Assert.assertEquals(actualPrice, expectedPrice, "Wrong cart price for "+ productName);
+
+    }
+    @Then("the cart should list the products {string} each with quantity {int} and the correct price")
+    public void theCartShouldListTheProducts(String products, int expectedQuantity){
+        List<String> expectedNames = splitProducts(products);
+        CartPage cart = cartPage();
+        List<String> names = cart.getItemNames();
+        List<Integer> quantities = cart.getItemQuantities();
+        List<Double> prices = cart.getItemPrices();
+        Assert.assertTrue(names.containsAll(expectedNames), "Expected the cart to list "+expectedNames+" but it lists "+names);
+        for (int i = 0; i < names.size(); i++){
+            String name = names.get(i);
+            Assert.assertEquals(names.size(), expectedNames.size(), "Wrong number of items in the cart: " + names);
+            Assert.assertEquals(quantities.get(i).intValue(), expectedQuantity, "Wrong quantity for "+name);
+            Double expectedPrice = CATALOGUE_PRICES.get(name);
+            Assert.assertNotNull(expectedPrice, "No catalogue price for "+name);
+            Assert.assertEquals(prices.get(i), expectedPrice, "Wrong price for "+ name);
+        }
 
     }
 }
