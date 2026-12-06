@@ -1,6 +1,5 @@
 package com.saucedemo.steps;
 
-import org.openqa.selenium.By;
 
 /**
  * Owner: Esraa.
