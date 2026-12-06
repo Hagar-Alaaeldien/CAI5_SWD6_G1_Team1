@@ -16,3 +16,33 @@ Feature: Checkout overview
       | tcId              | user          | products              | itemTotal | tax  | total |
       | TC-CHKOVW-001-STD | standard_user | Sauce Labs Backpack   | 29.99     | 2.40 | 32.39 |
       | TC-CHKOVW-011-VIS | visual_user   | Sauce Labs Bike Light | 9.99      | 0.80 | 10.79 |
+
+
+  @regression @CHKOVW-G02
+  Scenario Outline: Order total for two items
+    Given I am logged in as "<user>"
+    And I have added the products "<products>" to the cart
+    And I am on the checkout overview page
+    Then the item total should be <itemTotal>
+    And the tax should be <tax>
+    And the order total should be <total>
+
+    Examples:
+      | tcId               | user                    | products                                                   | itemTotal | tax  | total |
+      | TC-CHKOVW-002-STD  | standard_user           | Sauce Labs Backpack, Sauce Labs Bolt T-Shirt               | 45.98     | 3.68 | 49.66 |
+      | TC-CHKOVW-012-VIS  | visual_user             | Sauce Labs Backpack, Sauce Labs Bolt T-Shirt               | 45.98     | 3.68 | 49.66 |
+      | TC-CHKOVW-013-PERF | performance_glitch_user | Sauce Labs Bolt T-Shirt, Test.allTheThings() T-Shirt (Red) | 31.98     | 2.56 | 34.54 |
+
+  @regression @CHKOVW-G03
+  Scenario Outline: Order total for three items
+    Given I am logged in as "<user>"
+    And I have added the products "<products>" to the cart
+    And I am on the checkout overview page
+    Then the item total should be <itemTotal>
+    And the tax should be <tax>
+    And the order total should be <total>
+
+    Examples:
+      | tcId              | user          | products                                                        | itemTotal | tax  | total |
+      | TC-CHKOVW-003-STD | standard_user | Sauce Labs Backpack, Sauce Labs Bolt T-Shirt, Sauce Labs Onesie | 53.97     | 4.32 | 58.29 |
+      | TC-CHKOVW-008-ERR | error_user    | Sauce Labs Onesie, Sauce Labs Backpack, Sauce Labs Bike Light   | 47.97     | 3.84 | 51.81 |
