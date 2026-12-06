@@ -54,7 +54,7 @@ Feature: Checkout overview
     And I am on the checkout overview page
     When I cancel the order from the overview
     Then I should not be on the "Checkout: Complete!" page
-    Then the cart badge should show 2
+    And the cart badge should show 2
 
     Examples:
       | tcId              | user          | products                                     |
@@ -68,7 +68,16 @@ Feature: Checkout overview
     And I am on the checkout overview page
     When I refresh the page
     Then I should be on the "Checkout: Overview" page
-    Then the overview should list the products "Sauce Labs Backpack, Sauce Labs Bolt T-Shirt"
-    Then the item total should be 45.98
-    Then the cart badge should show 2
+    And the overview should list the products "Sauce Labs Backpack, Sauce Labs Bolt T-Shirt"
+    And the item total should be 45.98
+    And the cart badge should show 2
 
+      # TC-CHKOVW-009-ERR, BUG-CHKOVW-001
+  @CHKOVW-G08 @known-bug
+  Scenario: Finish completes the order for error_user
+    Given I am logged in as "error_user"
+    And I have added the products "Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Onesie" to the cart
+    And I am on the checkout overview page
+    When I finish the order
+    Then I should be on the "Checkout: Complete!" page
+    And the order confirmation heading should be "Thank you for your order!"

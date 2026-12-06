@@ -57,7 +57,7 @@ public class CheckoutOverviewSteps {
     }
     @Then("I should not be on the {string} page")
     public void iShouldNotBeOnThePage(String title){
-        Assert.assertFalse(overviewPage().hasPageTitle(title), "Expected Not to be on "+title+" page");
+        Assert.assertFalse(overviewPage().hasPageTitle(title), "Expected NOT to be on the " + title + " page");
     }
     @Then("the overview should list the products {string}")
     public void theOverviewShouldListTheProducts(String products){
@@ -65,6 +65,10 @@ public class CheckoutOverviewSteps {
         List<String> names = overviewPage().getItemNames();
         Assert.assertEquals(names.size(), expected.size(),"Wrong number of items on the overview: "+names);
         Assert.assertTrue(names.containsAll(expected), "Expected the overview to list "+expected+" but it lists "+names);
+    }
+    @When("I finish the order")
+    public void iFinishTheOrder(){
+        overviewPage().clickFinish();
     }
 
 }

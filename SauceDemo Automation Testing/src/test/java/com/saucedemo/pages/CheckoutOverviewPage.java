@@ -6,6 +6,7 @@ import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.TimeoutException;
 
 /**
  * Checkout step two (overview). Owner: Esraa.
@@ -23,6 +24,7 @@ public class CheckoutOverviewPage extends BasePage {
     private final By finishButton = By.id("finish");
     private final By cancelButton = By.id("cancel");
     private final By totalLabel = By.className("summary_total_label");
+    private final By pageTitle = By.className("title");
 
     public CheckoutOverviewPage(WebDriver driver) {
         super(driver);
@@ -42,9 +44,12 @@ public class CheckoutOverviewPage extends BasePage {
         return Double.parseDouble(text.substring(text.indexOf('$') + 1).trim());
     }
     public boolean isLoaded() {
-        return hasPageTitle("Checkout: Overview");
+        try {
+            return wait.until(ExpectedConditions.textToBe(pageTitle, "Checkout: Overview"));
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
-
     public List<String> getItemNames() {
         return readTexts(itemNames);
     }
