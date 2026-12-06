@@ -1,5 +1,6 @@
 package com.saucedemo.steps;
 
+
 /**
  * Owner: Esraa.
  * Sentences this class must define (each sentence exists in ONE place only, see guide section 5.4):
@@ -8,4 +9,5 @@ package com.saucedemo.steps;
  * Rules: no locators and no driver calls here. Call page objects, and assert here.
  */
 public class CheckoutOverviewSteps {
+
 }
