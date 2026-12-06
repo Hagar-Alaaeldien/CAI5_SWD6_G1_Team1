@@ -88,7 +88,23 @@ Feature: Shopping cart
       | TC-CART-024-PERF | performance_glitch_user | Sauce Labs Bolt T-Shirt, Test.allTheThings() T-Shirt (Red)      |
 
 
+  @regression @CART-REMOVE-FROM-PRODUCTS
+  Scenario Outline: Removing an item from the Products page
+    Given I am logged in as "<user>"
+    And I have added "Sauce Labs Backpack" to the cart
+    When I remove "Sauce Labs Backpack" from the cart on the products page
+    Then the product button for "Sauce Labs Backpack" should show "Add to cart"
+    And the cart badge should not be displayed
 
+    Examples:
+      | tcId            | user          |
+      | TC-CART-008-STD | standard_user |
+
+    @known-bug
+    Examples:
+      | tcId            | user         |
+      | TC-CART-012-ERR | error_user   |
+      | TC-CART-015-PRB | problem_user |
 
 
 
