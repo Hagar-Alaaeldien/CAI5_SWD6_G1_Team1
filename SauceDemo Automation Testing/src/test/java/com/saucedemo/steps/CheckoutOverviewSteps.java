@@ -1,6 +1,16 @@
 package com.saucedemo.steps;
 
 
+import com.saucedemo.core.DriverFactory;
+import com.saucedemo.core.TestData;
+import com.saucedemo.pages.CartPage;
+import com.saucedemo.pages.CheckoutInformationPage;
+import com.saucedemo.pages.CheckoutOverviewPage;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
+
 /**
  * Owner: Esraa.
  * Sentences this class must define (each sentence exists in ONE place only, see guide section 5.4):
@@ -9,5 +19,32 @@ package com.saucedemo.steps;
  * Rules: no locators and no driver calls here. Call page objects, and assert here.
  */
 public class CheckoutOverviewSteps {
+    private CheckoutOverviewPage overviewPage(){
+        return new CheckoutOverviewPage(DriverFactory.getDriver());
+    }
 
+    @Given("I am on the checkout overview page")
+    public void iAmOnTheCheckoutOverviewPage(){
+        WebDriver driver = DriverFactory.getDriver();
+        CartPage cart = new CartPage(driver);
+        cart.openCart();
+        cart.clickCheckout();
+        CheckoutInformationPage info = new CheckoutInformationPage(driver);
+        info.fillInformation(TestData.VALID_FIRST_NAME, TestData.VALID_LAST_NAME, TestData.VALID_POSTAL_CODE);
+        info.clickContinue();
+        Assert.assertTrue(overviewPage().isLoaded(), "Expected to reach the Checkout Overview page");
+    }
+    @Then("the item total should be {double}")
+    public void theItemTotalShouldBe(double expected){
+        Assert.assertEquals(overviewPage().getSubtotal(), expected, 0.001, "Wrong item total");
+    }
+    @Then("the tax should be {double}")
+    public void theTaxShouldBe(double expected){
+        Assert.assertEquals(overviewPage().getTax(), expected, 0.001, "Wrong tax");
+    }
+
+    @Then("the order total should be {double}")
+    public void theOrderTotalShouldBe(double expected){
+        Assert.assertEquals(overviewPage().getTotal(), expected, 0.001, "Wrong order total");
+    }
 }
