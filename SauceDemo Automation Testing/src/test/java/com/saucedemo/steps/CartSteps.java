@@ -6,6 +6,8 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
+import java.util.List;
+
 /**
  * Owner: Esraa.
  * Sentences this class must define (each sentence exists in ONE place only, see guide section 5.4):
@@ -43,5 +45,17 @@ public class CartSteps {
     @When("I proceed to checkout")
     public void iProceedToCheckout(){
         cartPage().clickCheckout();
+    }
+    @Then("the cart price of {string} should be {double}")
+    public void theCartPriceOfShouldBe(String productName, double expectedPrice){
+        CartPage cart = cartPage();
+        List<String> names = cart.getItemNames();
+        int index = names.indexOf(productName);
+        if (index == -1){
+            Assert.fail("Expected "+productName+" in the cart but found "+names);
+        }
+        double actualPrice = cart.getItemPrices().get(index);
+        Assert.assertEquals(actualPrice, expectedPrice, "Wrong cart price for "+ productName);
+
     }
 }

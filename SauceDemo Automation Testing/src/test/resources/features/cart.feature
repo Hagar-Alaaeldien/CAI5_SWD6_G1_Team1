@@ -47,11 +47,24 @@ Feature: Shopping cart
     Then I should be on the "Products" page
     And the cart badge should show 1
 
-  @regression @CART-PROCEED-TO-CHECKOUT
-   Scenario: Proceed to Checkout continue to the checkout page
-    Given I am logged in as "standard_user"
-    And I have added the products "Sauce Labs Backpack" to the cart
+  @regression @CART-PRICES
+  Scenario Outline: Cart shows the correct price for each item
+    Given I am logged in as "<user>"
+    And I have added the products "Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Onesie" to the cart
     And I open the cart
-    When I proceed to checkout
-    Then I should be on the "Checkout" page
-     
+    Then the cart price of "Sauce Labs Backpack" should be 29.99
+    And the cart price of "Sauce Labs Bike Light" should be 9.99
+    And the cart price of "Sauce Labs Onesie" should be 7.99
+
+    Examples:
+      | tcId            | user        |
+      | TC-CART-020-VIS | visual_user |
+
+
+
+
+
+
+
+
+
