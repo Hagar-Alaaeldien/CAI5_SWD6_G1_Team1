@@ -1,6 +1,7 @@
 package com.saucedemo.core;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -50,10 +51,16 @@ public abstract class BasePage {
     }
 
     protected boolean isDisplayed(By locator) {
-        List<WebElement> found = driver.findElements(locator);
-        return !found.isEmpty() && found.get(0).isDisplayed();
+        for (int attempt = 0; attempt < 10; attempt++) {
+            try {
+                List<WebElement> found = driver.findElements(locator);
+                return !found.isEmpty() && found.get(0).isDisplayed();
+            } catch (StaleElementReferenceException e) {
+                // الصفحة اتحدّثت، نعيد البحث عن العنصر من الأول
+            }
+        }
+        return false;
     }
-
     // ---- shared public methods (the contract, guide section 5.1) ----
 
     public void openCart() {
@@ -73,7 +80,14 @@ public abstract class BasePage {
 
     /** True if the header title is shown and equals the given text. Never throws. */
     public boolean hasPageTitle(String expectedTitle) {
-        return isDisplayed(pageTitle) && getText(pageTitle).equals(expectedTitle);
+        for (int attempt = 0; attempt < 3; attempt++) {
+            try {
+                return isDisplayed(pageTitle) && getText(pageTitle).equals(expectedTitle);
+            } catch (StaleElementReferenceException e) {
+                // نعيد المحاولة
+            }
+        }
+        return false;
     }
     /** Header title such as "Products" or "Your Cart". */
     public String getPageTitle() {

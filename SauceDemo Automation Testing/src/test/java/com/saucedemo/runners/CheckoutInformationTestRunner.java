@@ -10,7 +10,6 @@ import io.cucumber.testng.CucumberOptions;
         "pretty",
         "html:target/cucumber-reports/checkout-info-report.html"
     },
-    tags = "@checkout-info"
-)
+        tags = "@checkout-info")
 public class CheckoutInformationTestRunner extends AbstractTestNGCucumberTests {
 }

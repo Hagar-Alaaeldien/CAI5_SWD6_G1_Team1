@@ -6,9 +6,9 @@ import org.openqa.selenium.WebDriver;
 
 public class CheckoutCompletePage extends BasePage {
 
-    private final By headerLabel = By.cssSelector("[data-test='complete-header']"); // VERIFY in DevTools
-    private final By messageLabel = By.cssSelector("[data-test='complete-text']"); // VERIFY in DevTools
-    private final By confirmationImage = By.cssSelector("[data-test='pony-express']"); // VERIFY in DevTools
+    private final By headerLabel = By.cssSelector("[data-test='complete-header']");
+    private final By messageLabel = By.cssSelector("[data-test='complete-text']");
+    private final By confirmationImage = By.cssSelector("[data-test='pony-express']");
     private final By backHomeButton = By.id("back-to-products");
 
     public CheckoutCompletePage(WebDriver driver) {
