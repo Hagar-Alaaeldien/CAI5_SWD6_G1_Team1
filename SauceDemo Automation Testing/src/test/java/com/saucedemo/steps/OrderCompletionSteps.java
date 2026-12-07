@@ -62,5 +62,5 @@ public class OrderCompletionSteps {
                 "Expected the order confirmation image to be displayed");
     }
 
-    
+
 }

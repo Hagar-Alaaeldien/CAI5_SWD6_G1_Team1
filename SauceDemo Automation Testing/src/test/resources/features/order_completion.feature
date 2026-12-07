@@ -102,3 +102,12 @@ Feature: Order completion
       | tcId              | user         |
       | TC-ORDCMP-005-PRB | problem_user |
       | TC-ORDCMP-005-ERR | error_user   |
+
+     @ORDCMP-G06 @known-bug
+     Scenario: Cancel redirects to Products without completing the order
+    Given I am logged in as "visual_user"
+    And I have added "Sauce Labs Backpack" to the cart
+    And I am on the checkout overview page
+    When I cancel the order from the overview
+    Then I should be on the "Products" page
+    And I should not be on the "Checkout: Complete!" page
