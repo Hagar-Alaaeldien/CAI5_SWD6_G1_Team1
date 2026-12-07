@@ -1,6 +1,7 @@
 package com.saucedemo.steps;
 
 import com.saucedemo.core.DriverFactory;
+import com.saucedemo.core.TestData;
 import com.saucedemo.pages.CartPage;
 import com.saucedemo.pages.CheckoutInformationPage;
 import io.cucumber.java.en.Given;
@@ -26,7 +27,10 @@ public class CheckoutInformationSteps {
 
     @When("I fill in the checkout information with {string}, {string} and {string}")
     public void iFillInTheCheckoutInformationWith(String firstName, String lastName, String postalCode) {
-        checkoutInformationPage().fillInformation(firstName, lastName, postalCode);
+        checkoutInformationPage().fillInformation(
+                TestData.decodeUnicode(firstName),
+                TestData.decodeUnicode(lastName),
+                TestData.decodeUnicode(postalCode));
     }
 
     @When("I continue the checkout")
@@ -61,3 +65,4 @@ public class CheckoutInformationSteps {
         Assert.assertTrue(checkoutInformationPage().areAllFieldsDisplayed(),
                 "Expected First Name, Last Name, Postal Code, Cancel and Continue to be displayed");
     }
+}

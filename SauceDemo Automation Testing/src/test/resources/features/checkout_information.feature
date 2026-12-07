@@ -141,6 +141,15 @@ Feature: Checkout information
       | TC-CHKINFO-007-PRF | performance_glitch_user |
       | TC-CHKINFO-007-VIS | visual_user             |
 
+  @CHKINFO-G09 @known-bug
+  Scenario: Fields containing only spaces are rejected
+    Given I am logged in as "standard_user"
+    And I have added "Sauce Labs Backpack" to the cart
+    And I am on the checkout information page
+    When I fill in the checkout information with "\u0020\u0020\u0020", "\u0020\u0020\u0020" and "\u0020\u0020\u0020"
+    And I continue the checkout
+    Then I should be on the "Checkout: Your Information" page
+    And I should see the checkout error "Error: First Name is required"
   @regression @CHKINFO-G10
   Scenario Outline: Checkout Information page layout
     Given I am logged in as "<user>"
